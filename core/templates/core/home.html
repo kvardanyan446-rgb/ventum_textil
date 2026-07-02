@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Ventum Textile</h1>
+        <a href="{% url 'core:catalog' %}" class="btn btn-white">Դիտել կատալոգը</a>
+    </div>
+</section>
+<section class="section-container">
+    <h2 class="section-title">Կատեգորիաներ</h2>
+    <div class="categories-grid">
+        {% for cat in global_categories %}
+        <a href="{% url 'core:catalog_category' cat.slug %}" class="category-card">
+            <img src="{{ cat.image.url }}">
+            <div class="category-overlay"><h3>{{ cat.name }}</h3></div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

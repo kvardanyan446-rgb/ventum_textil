@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="product-detail-container">
+    <div class="main-detail-img"><img src="{{ product.main_image.url }}"></div>
+    <div class="product-detail-info">
+        <h1>{{ product.title }}</h1>
+        <p>{{ product.description }}</p>
+        <div class="order-contact-buttons">
+            <h3>Կապ հաստատել պատվերի համար</h3>
+            <a href="{{ global_socials.whatsapp }}" class="social-btn wa">WhatsApp</a>
+            <a href="{{ global_socials.instagram }}" class="social-btn ig">Instagram</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventum Textile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="nav-container">
+            <a href="{% url 'core:home' %}" class="logo">Ventum Textile</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'core:home' %}">Գլխավոր</a></li>
+                <li><a href="{% url 'core:catalog' %}">Կատալոգ</a></li>
+                <li><a href="{% url 'core:gallery' %}">Պատկերասրահ</a></li>
+                <li><a href="{% url 'core:about' %}">Մեր Մասին</a></li>
+                <li><a href="{% url 'core:contact' %}">Կապ</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h3 class="logo" style="color:#fff;">Ventum Textile</h3>
+                <p>Modern Luxury UI Minimalist Design</p>
+            </div>
+            <div>
+                <h3>Արագ Հղումներ</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'core:catalog' %}">Կատալոգ</a></li>
+                    <li><a href="{% url 'core:about' %}">Մեր Մասին</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Կապ</h3>
+                {% if global_contact %}
+                    <p>{{ global_contact.address }}</p>
+                    <p>{{ global_contact.phone }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
